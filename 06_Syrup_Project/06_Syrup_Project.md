@@ -1,6 +1,6 @@
 # PLC · HMI · 인버터 통신 기반 탄산음료 시럽 배합 공정 자동화
 
-**(교육 과정명 입력)**
+**[LS ELECTRIC] LEAP Academy 1기**
 
 **PLC 제어 팀 프로젝트**
 
@@ -12,14 +12,12 @@ PLC가 판단하고, HMI는 보여 주고, 인버터는 통신으로 움직이�
 
 **🛠️ 기술 스택**
 
-***LS XBC-DR20SU (XG5000 래더)***, ***LS eXP2-0700D (XP-Builder)***, ***LS G100C 인버터***,
-RS-232C (XGT 서버), RS-485 Modbus RTU (P2P)
+***PLC 래더 프로그래밍 (XG5000)***, ***HMI 작화 (XP-Builder)***, ***Modbus RTU 통신 (RS-485 · P2P)***,
+인버터 속도 제어, RS-232C 시리얼 통신 (XGT)
 
 ---
 
 ## 1. 프로젝트 개요
-
-![06_01](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_01.png?raw=true)
 
 이 프로젝트는 탄산음료 공장의 **시럽 배합 공정**을 PLC 래더, HMI, 인버터 통신으로 자동화한 팀 프로젝트입니다.
 
@@ -33,6 +31,7 @@ PCQ 3급 제1과제의 배선(PLC, 인버터, 푸시버튼 5개, 램프 5개)은
 
 ## 2. 내 담당 역할
 
+![06_01](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_01.png?raw=true)
 본 프로젝트에서 저는 **팀장(PM)** 으로 설계와 통합 개발을 맡았습니다.
 
 | 구분 | 담당 내용 | 기여 내용 |
@@ -88,13 +87,17 @@ PCQ 3급 제1과제의 배선(PLC, 인버터, 푸시버튼 5개, 램프 5개)은
 
 ![06_05](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_05.png?raw=true)
 
-시스템은 **PLC가 모든 판단을 하고, HMI와 인버터는 통신으로 묶는** 구조로 설계했습니다.
+시스템은 **PLC가 모든 판단을 하고, HMI와 인버터는 통신으로 묶는** 구조로 설계했습니다. 사용한 장비는 LS XBC-DR20SU(PLC), LS eXP2-0700D(HMI), LS G100C(인버터)입니다.
 
 ```
 HMI (eXP2-0700D)
+
   ↕ RS-232C · XGT 서버 (PLC 채널 1, 국번 0)
-PLC (XBC-DR20SU) ← 푸시버튼 PB1~PB5 / → 램프 RL1 · GL1 · YL1 · RL2 · GL2
+
+PLC (XBC-DR20SU) ← 푸시버튼 PB1~PB5 → 램프 RL1 · GL1 · YL1 · RL2 · GL2
+
   ↕ RS-485 · Modbus RTU P2P (PLC 채널 2, 상대국 1)
+
 인버터 (G100C) → 교반기 모터
 ```
 
@@ -129,7 +132,8 @@ P2P 블록은 1워드씩 11개로 구성했습니다.
 > 단계마다 비트를 하나씩 두고 "현재 단계 RST → 다음 단계 SET" 방식으로 전환해, 공정이 길어져도 읽기 쉽고 정지 후 그 단계부터 이어지는 래더를 작성했습니다.
 >
 
-![06_08](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_08.png?raw=true)
+![06_08](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_08a.png?raw=true)
+![06_08](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_08b.png?raw=true)
 
 래더는 기능별 구간으로 나눠 작성했습니다.
 
@@ -146,13 +150,20 @@ P2P 블록은 1워드씩 11개로 구성했습니다.
 > 운전 · 설정 · 수동 · 이력 4화면으로 공정 감시, 설정값 입력, 수동 조작, 알람 이력을 구성했습니다.
 >
 
-![06_09](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_09.png?raw=true)
+| HMI 화면 캡쳐 | |
+| --- | --- |
+| ![06_09](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_09.png?raw=true) | ![06_10](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_10.png?raw=true) |
+| ![06_11](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_11.png?raw=true) | ![06_12](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_12.png?raw=true) |
 
-![06_10](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_10.png?raw=true)
 
-![06_11](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_11.png?raw=true)
+| HMI 화면 영상 | |
+| --- | --- |
+| [![06_09b](https://img.youtube.com/vi/muGoFyXKKhs/0.jpg)](https://www.youtube.com/watch?v=muGoFyXKKhs) | [![06_12b](https://img.youtube.com/vi/7RQsA8--Y9k/0.jpg)](https://www.youtube.com/watch?v=7RQsA8--Y9k) |
 
-![06_12](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_12.png?raw=true)
+
+
+
+
 
 | 화면 | 주요 오브젝트 | 내용 |
 | --- | --- | --- |
@@ -226,7 +237,12 @@ P2P 블록은 1워드씩 11개로 구성했습니다.
 
 ![06_14](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_14.png?raw=true)
 
-![06_18](https://github.com/DahnKo/resume_data/blob/main/06_Syrup_Project/06_18.gif?raw=true)
+
+| HMI 화면 영상 | |
+| --- | --- |
+| [![06_18a](https://img.youtube.com/vi/s_0Yywoiroc/0.jpg)](https://www.youtube.com/watch?v=s_0Yywoiroc) S1 급수 | [![06_18b](https://img.youtube.com/vi/FGx9bBCcxCQ/0.jpg)](https://www.youtube.com/watch?v=FGx9bBCcxCQ) S2 설탕용해 + S3 원액혼합 , |
+| [![06_18c](https://img.youtube.com/vi/iZF7DSkSeTg/0.jpg)](https://www.youtube.com/watch?v=iZF7DSkSeTg) S4 비율배합 | [![06_18d](https://img.youtube.com/vi/agd3Rb0HbA0/0.jpg)](https://www.youtube.com/watch?v=agd3Rb0HbA0) S2 냉각,탄산 + S3 충전 , |
+| [![06_18e](https://img.youtube.com/vi/QG4qllxQdGs/0.jpg)](https://www.youtube.com/watch?v=QG4qllxQdGs) PB5 비상정지 + SS1 인버터트립 |  |
 
 발표에서는 현장 여건상 실시간 시연 대신 영상을 썼습니다. 정상 운전 시나리오를 한 번에 보여주지 않고, 타임차트로 흐름을 먼저 설명한 뒤 **급수 → 용해 · 혼합 → 비율 배합 → 냉각 · 충전 → 비상정지**의 다섯 구간으로 끊어 보여주도록 구성했습니다.
 
